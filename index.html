@@ -125,7 +125,8 @@ function adj(ei,f,d){ const e=P[cd][ei]; if(f==="s") e.s=Math.max(1,Math.min(8,e
 
 function tog(k){ st[k]=!st[k]; localStorage.setItem("bd_s9",JSON.stringify(st)); if(st[k]&&navigator.vibrate) navigator.vibrate(35); rDay(cd); }
 
-const TS=[60,90,120,180,25]; let tiIdx=0, bs=60, ls=60, ti=null;
+const TS = new Array(60, 90, 120, 180, 25);
+let tiIdx=0, bs=60, ls=60, ti=null;
 function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
 function cycleT(){ rstT(); tiIdx=(tiIdx+1)%TS.length; bs=ls=TS[tiIdx]; document.getElementById("tdsp").textContent=fmt(bs); }
 function togT(){ const b=document.getElementById("tbtn"), d=document.getElementById("tdsp"); if(ti){ clearInterval(ti); ti=null; b.textContent="▶"; return; } d.classList.remove("done"); d.classList.add("run"); b.textContent="❚❚"; ti=setInterval(()=>{ ls--; d.textContent=fmt(Math.max(0,ls)); if(ls<=0){ clearInterval(ti); ti=null; b.textContent="▶"; d.classList.remove("run"); d.classList.add("done"); if(navigator.vibrate) navigator.vibrate([300,150,300]); } },1000); }
