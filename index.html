@@ -149,6 +149,12 @@ let vd=new Date();const M=["Январь","Февраль","Март","Апре�
 function chM(d){vd.setMonth(vd.getMonth()+d);rCal();}
 function rCal(){const y=vd.getFullYear(),m=vd.getMonth();document.getElementById("ctit").textContent=M[m]+" "+y;const g=document.getElementById("cgrd");g.innerHTML="";D.forEach(d=>{const x=document.createElement("div");x.className="dow";x.textContent=d;g.appendChild(x);});const fd=(new Date(y,m,1).getDay()+6)%7,dm=new Date(y,m+1,0).getDate(),td=new Date();for(let i=0;i<fd;i++){const x=document.createElement("div");x.className="c-day emp";g.appendChild(x);}for(let d=1;d<=dm;d++){const dw=new Date(y,m,d).getDay(),k=y+"-"+m+"-"+d;let s=cl[k]||((dw===1||dw===3||dw===5)?"plan":"");const it=(d===td.getDate()&&m===td.getMonth()&&y===td.getFullYear())?"tod":"";const c=document.createElement("div");c.className="c-day "+s+" "+it;c.textContent=d;c.onclick=()=>{const o=["","done","skip"];const nx=o[(o.indexOf(s)+1)%o.length];if(nx)cl[k]=nx;else delete cl[k];localStorage.setItem("bd_c10",JSON.stringify(cl));rCal();};g.appendChild(c);}}
 rDay(0);rCal();
+const actRow=document.createElement("div");actRow.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px";
+const bFin=document.createElement("button");bFin.textContent="Завершить день ✓";bFin.style.cssText="border:none;padding:13px;border-radius:14px;font-size:13px;font-weight:800;background:var(--sg);color:#000;cursor:pointer";bFin.onclick=()=>{const d=new Date();cl[d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()]="done";localStorage.setItem("bd_c10",JSON.stringify(cl));rCal();bFin.textContent="Отмечено ✓";setTimeout(()=>bFin.textContent="Завершить день ✓",1500);};
+const bRst=document.createElement("button");bRst.textContent="Сбросить галочки";bRst.style.cssText="border:none;padding:13px;border-radius:14px;font-size:13px;font-weight:800;background:var(--sr);color:#fff;cursor:pointer";bRst.onclick=()=>{Object.keys(st).forEach(k=>{if(k.startsWith(cd+"_"))delete st[k];});localStorage.setItem("bd_s10",JSON.stringify(st));rDay(cd);};
+actRow.append(bFin,bRst);document.getElementById("s-main").appendChild(actRow);
+rDay(0);rCal();
 </script>
 </body>
 </html>
+
