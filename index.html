@@ -6,137 +6,144 @@
 <meta name="theme-color" content="#000000"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <title>BREATHE // GYM</title>
+<style>
+:root{--bg:#000;--card:#111114;--bd:#232329;--w:#fff;--m:#8e8e93;--sg:#00c853;--sr:#ff3b30}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--w);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:12px 12px 70px;max-width:480px;margin:0 auto;overflow-x:hidden}
+#splash{position:fixed;inset:0;background:#000;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity .7s ease,visibility .7s ease}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.sp-art{width:270px;height:145px;stroke:#fff;fill:none;stroke-width:2.2;filter:drop-shadow(0 0 16px rgba(255,255,255,.45))}
+.sp-txt{font-family:Georgia,serif;font-size:21px;font-weight:900;letter-spacing:4px;margin-top:10px;text-shadow:0 0 14px rgba(255,255,255,.5)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 12px;margin-bottom:6px}
+.stars{display:flex;align-items:center;gap:4px}
+.stars svg{height:28px;stroke:#fff;fill:none;stroke-width:1.7;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
+.top-r{display:flex;align-items:center;gap:8px}
+.tmr-pill{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:4px 6px 4px 12px;display:flex;align-items:center;gap:7px}
+.tmr-val{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer}
+.tmr-val.run{color:var(--sg)}.tmr-val.done{color:var(--sr)}
+.t-ic{width:28px;height:28px;border-radius:50%;border:none;background:var(--w);color:#000;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.t-ic.rst{background:#1d1d23;color:var(--w)}
+.cal-btn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1.5px solid var(--w);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.cal-btn.act{background:var(--w)}.cal-btn.act svg{stroke:#000}
+.cal-btn svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scr{display:none}.scr.act{display:block;animation:fadeUp .3s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+  .w-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:9px;margin-bottom:12px}
+.island{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:12px 8px;display:flex;flex-direction:column;justify-content:center}
+.arcs{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
+.arc-b{text-align:center;min-width:0}
+.arc-svg{width:54px;height:38px;display:block;margin:0 auto;overflow:visible}
+.a-bg{fill:none;stroke:#26262c;stroke-width:6.5;stroke-linecap:round}
+.a-fg{fill:none;stroke:var(--sg);stroke-width:6.5;stroke-linecap:round;transition:stroke-dashoffset .45s ease,stroke .3s}
+.a-ic{font-size:10px;margin-top:-22px;display:block}
+.a-num{font-size:11.5px;font-weight:800;margin-top:0}
+.a-txt{font-size:10px;color:var(--m);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:flex;flex-direction:column;gap:6px}
+.b-row{position:relative;height:21px;background:#1a1a20;border-radius:11px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 9px;font-size:10.5px;font-weight:700}
+.b-fill{position:absolute;left:0;top:0;bottom:0;background:var(--sg);border-radius:11px;transition:width .45s ease,background .3s}
+.b-row span{position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.d-tab{background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:8px 4px;text-align:center;cursor:pointer;transition:.2s;color:var(--m)}
+.d-tab.act{background:var(--w);color:#000;border-color:var(--w)}
+.d-tab b{display:block;font-size:13px}.d-tab span{font-size:10px;opacity:.8}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:13px;margin-bottom:10px}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px}
+.c-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.pen{background:#1c1c22;border:none;color:var(--w);width:24px;height:24px;border-radius:50%;font-size:11px;cursor:pointer}
+.c-badge{font-size:11px;font-weight:700;border:1px solid var(--bd);padding:4px 9px;border-radius:12px;white-space:nowrap}
+.sets{display:flex;gap:7px;flex-wrap:wrap}
+.s-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:#17171c;color:var(--w);font-size:12.5px;font-weight:800;cursor:pointer;transition:.15s}
+.s-btn.done{background:var(--w);color:#000;border-color:var(--w)}
+.ed-box{display:none;margin-top:11px;padding-top:10px;border-top:1px solid var(--bd);grid-template-columns:repeat(3,1fr);gap:7px;text-align:center}
+.ed-box.open{display:grid;animation:fadeUp .2s ease}
+.ed-col span{display:block;font-size:10px;color:var(--m);margin-bottom:4px}
+.pm{display:flex;align-items:center;justify-content:space-between;background:#17171c;border:1px solid var(--bd);border-radius:11px;padding:4px 6px}
+.pm button{background:none;border:none;color:var(--w);font-size:15px;font-weight:800;width:22px;height:22px;cursor:pointer}
+.pm b{font-size:12px}
+.cal-card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:13px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-h button{background:#17171c;border:1px solid var(--bd);color:var(--w);width:32px;height:32px;border-radius:10px;font-weight:800}
+.c-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.dow{font-size:10px;color:var(--m);padding-bottom:3px}
+.c-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:12px;font-weight:800;background:#141418;border:1px solid var(--bd);cursor:pointer;transition:.15s}
+.c-day.emp{background:0 0;border:none}.c-day.plan{border-color:var(--sg);color:var(--sg)}
+.c-day.done{background:var(--sg);border-color:var(--sg);color:#000}
+.c-day.skip{background:var(--sr);border-color:var(--sr);color:#fff}
+.c-day.tod{box-shadow:0 0 0 2px var(--w)}
+.leg{display:flex;justify-content:space-around;font-size:11px;color:var(--m);margin-top:10px}
+.hoodie{margin-top:14px;display:flex;justify-content:center;align-items:center}
+.hoodie svg{width:100%;max-width:350px;height:215px;filter:drop-shadow(0 0 14px rgba(255,255,255,.32))}
+</style>
 </head>
-<body style="background:#000;color:#fff;margin:0">
-<div id="app"></div>
+<body>
+<div id="splash">
+  <svg class="sp-art" viewBox="0 0 360 220">
+    <path d="M180 14 L186 58 L208 66 L186 74 L180 206 L174 74 L152 66 L174 58 Z" stroke-width="2.4"/>
+    <path d="M168 62 C130 22,68 8,10 18 C42 36,78 44,116 48 C74 52,40 60,16 74 C56 76,94 70,130 68 C88 80,54 94,32 112 C74 106,112 94,144 86 C108 106,80 126,64 148 C102 134,134 114,160 98" stroke-width="2.2"/>
+    <path d="M192 62 C230 22,292 8,350 18 C318 36,282 44,244 48 C286 52,320 60,344 74 C304 76,266 70,230 68 C272 80,306 94,328 112 C286 106,248 94,216 86 C252 106,280 126,296 148 C258 134,226 114,200 98" stroke-width="2.2"/>
+  </svg>
+  <div class="sp-txt">BREATHE DIVINITY</div>
+</div>
+<div class="top">
+  <div class="stars">
+    <svg width="34" viewBox="0 0 36 28"><path d="M18 2 L21 11 L34 14 L21 17 L18 26 L15 17 L2 14 L15 11 Z"/></svg>
+    <svg width="34" viewBox="0 0 36 28"><path d="M18 2 L22 10 L32 6 L25 14 L33 22 L22 18 L18 26 L14 18 L3 22 L11 14 L4 6 L14 10 Z"/></svg>
+    <svg width="34" viewBox="0 0 36 28"><path d="M18 2 L21 11 L34 14 L21 17 L18 26 L15 17 L2 14 L15 11 Z"/></svg>
+  </div>
+  <div class="top-r">
+    <div class="tmr-pill"><span>⏱</span><span class="tmr-val" id="tdsp" onclick="cycleT()">01:00</span><button class="t-ic" id="tbtn" onclick="togT()">▶</button><button class="t-ic rst" onclick="rstT()">↺</button></div>
+    <button class="cal-btn" id="cbtn" onclick="togScr()"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+  </div>
+</div>
+<div id="s-main" class="scr act">
+  <div class="w-grid">
+    <div class="island"><div class="arcs">
+      <div class="arc-b"><svg class="arc-svg" viewBox="0 0 70 42"><path class="a-bg" d="M 8 38 A 27 27 0 0 1 62 38"/><path class="a-fg" id="a1" stroke-dasharray="85" stroke-dashoffset="85" d="M 8 38 A 27 27 0 0 1 62 38"/></svg><span class="a-ic">⚡</span><div class="a-num" id="v1">0%</div><div class="a-txt">Тренировка</div></div>
+      <div class="arc-b"><svg class="arc-svg" viewBox="0 0 70 42"><path class="a-bg" d="M 8 38 A 27 27 0 0 1 62 38"/><path class="a-fg" id="a2" stroke-dasharray="85" stroke-dashoffset="85" d="M 8 38 A 27 27 0 0 1 62 38"/></svg><span class="a-ic">📅</span><div class="a-num" id="v2">0%</div><div class="a-txt">Неделя</div></div>
+    </div></div>
+    <div class="island"><div class="bars">
+      <div class="b-row"><div class="b-fill" id="b0" style="width:0%"></div><span>⚡ Тренировка</span><span id="p0">0%</span></div>
+      <div class="b-row"><div class="b-fill" id="b3" style="width:92%"></div><span>🔥 Форма</span><span id="p3">92%</span></div>
+      <div class="b-row"><div class="b-fill" id="b1" style="width:0%"></div><span>📅 Неделя</span><span id="p1">0%</span></div>
+      <div class="b-row"><div class="b-fill" id="b2" style="width:100%"></div><span>💚 Резерв сил</span><span id="p2">100%</span></div>
+    </div></div>
+  </div>
+  <div class="days">
+    <div class="d-tab act" onclick="rDay(0,this)"><b>Пн • День 1</b><span>Спина / Шея</span></div>
+    <div class="d-tab" onclick="rDay(1,this)"><b>Ср • День 2</b><span>Грудь / Дельты</span></div>
+    <div class="d-tab" onclick="rDay(2,this)"><b>Пт • День 3</b><span>Руки / Ноги</span></div>
+  </div>
+  <div id="list"></div>
+</div>
+<div id="s-cal" class="scr">
+  <div class="cal-card">
+    <div class="cal-h"><button onclick="chM(-1)">‹</button><strong id="ctit"></strong><button onclick="chM(1)">›</button></div>
+    <div class="c-grid" id="cgrd"></div>
+    <div class="leg"><span>🟢 Сделано</span><span>🔴 Пропуск</span><span>⭕ Пн/Ср/Пт</span></div>
+  </div>
+  <div class="hoodie"><svg viewBox="0 0 360 220" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M180 14 L186 58 L208 66 L186 74 L180 206 L174 74 L152 66 L174 58 Z" stroke-width="2.4"/><path d="M168 62 C130 22,68 8,10 18 C42 36,78 44,116 48 C74 52,40 60,16 74 C56 76,94 70,130 68 C88 80,54 94,32 112 C74 106,112 94,144 86 C108 106,80 126,64 148 C102 134,134 114,160 98" stroke-width="2.2"/><path d="M192 62 C230 22,292 8,350 18 C318 36,282 44,244 48 C286 52,320 60,344 74 C304 76,266 70,230 68 C272 80,306 94,328 112 C286 106,248 94,216 86 C252 106,280 126,296 148 C258 134,226 114,200 98" stroke-width="2.2"/><path d="M148 70 L122 36 M212 70 L238 36 M152 142 L128 184 M208 142 L232 184" stroke-width="1.4"/></svg></div>
+</div>
 <script>
-const H = s => s.replace(/\[/g, "\x3c").replace(/\]/g, "\x3e");
-const icSvg = H("[svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'][rect width='100' height='100' rx='22' fill='#000'/][path d='M50 12 C38 4,18 2,6 10 C18 18,30 22,42 25 C28 27,16 32,8 40 C22 40,34 37,44 35 C34 42,26 50,20 58 C34 52,44 44,50 38 C56 44,66 52,80 58 C74 50,66 42,56 35 C66 37,78 40,92 40 C84 32,72 27,58 25 C70 22,82 18,94 10 C82 2,62 4,50 12 Z' fill='none' stroke='#fff' stroke-width='3'/][path d='M50 18 L50 88 M36 36 L64 36' stroke='#fff' stroke-width='5' stroke-linecap='round'/][/svg]");
-const icUrl = "data:image/svg+xml," + encodeURIComponent(icSvg);
-["icon", "apple-touch-icon"].forEach(r => { const l = document.createElement("link"); l.rel = r; l.href = icUrl; document.head.appendChild(l); });
-
-const st = document.createElement("style");
-st.textContent = [
-  ":root{--bg:#000;--card:#111114;--bd:#232329;--w:#fff;--m:#8e8e93;--sg:#00c853;--sr:#ff3b30}",
-  "*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}",
-  "body{background:var(--bg);color:var(--w);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:12px 12px 70px;max-width:480px;margin:0 auto;overflow-x:hidden}",
-  "#splash{position:fixed;inset:0;background:#000;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity .7s ease,visibility .7s ease}",
-  "#splash.hide{opacity:0;visibility:hidden;pointer-events:none}",
-  ".sp-art{width:270px;height:145px;stroke:#fff;fill:none;stroke-width:2.2;opacity:0;transform:scale(.92);animation:spIn .85s ease forwards;filter:drop-shadow(0 0 16px rgba(255,255,255,.45))}",
-  ".sp-txt{font-family:Georgia,serif;font-size:21px;font-weight:900;letter-spacing:4px;margin-top:10px;opacity:0;animation:spIn .85s .25s ease forwards;text-shadow:0 0 14px rgba(255,255,255,.5)}",
-  "@keyframes spIn{to{opacity:1;transform:scale(1)}}",
-  ".top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 12px;margin-bottom:6px}",
-  ".stars{display:flex;align-items:center;gap:4px}",
-  ".stars svg{height:28px;stroke:#fff;fill:none;stroke-width:1.7;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}",
-  ".top-r{display:flex;align-items:center;gap:8px}",
-  ".tmr-pill{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:4px 6px 4px 12px;display:flex;align-items:center;gap:7px}",
-  ".tmr-val{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer}",
-  ".tmr-val.run{color:var(--sg)}.tmr-val.done{color:var(--sr)}",
-  ".t-ic{width:28px;height:28px;border-radius:50%;border:none;background:var(--w);color:#000;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}",
-  ".t-ic.rst{background:#1d1d23;color:var(--w)}",
-  ".cal-btn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1.5px solid var(--w);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}",
-  ".cal-btn.act{background:var(--w)}.cal-btn.act svg{stroke:#000}",
-  ".cal-btn svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
-].join("");
-document.head.appendChild(st);
-
-  const st2 = document.createElement("style");
-st2.textContent = [
-  ".scr{display:none}.scr.act{display:block;animation:fadeUp .3s cubic-bezier(.22,1,.36,1)}",
-  "@keyframes fadeUp{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}",
-  ".w-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:9px;margin-bottom:12px}",
-  ".island{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:12px 8px;display:flex;flex-direction:column;justify-content:center}",
-  ".arcs{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}",
-  ".arc-b{text-align:center;min-width:0}",
-  ".arc-svg{width:54px;height:38px;display:block;margin:0 auto;overflow:visible}",
-  ".a-bg{fill:none;stroke:#26262c;stroke-width:6.5;stroke-linecap:round}",
-  ".a-fg{fill:none;stroke:var(--sg);stroke-width:6.5;stroke-linecap:round;transition:stroke-dashoffset .45s ease,stroke .3s}",
-  ".a-ic{font-size:10px;margin-top:-22px;display:block}",
-  ".a-num{font-size:11.5px;font-weight:800;margin-top:0}",
-  ".a-txt{font-size:10px;color:var(--m);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-  ".bars{display:flex;flex-direction:column;gap:6px}",
-  ".b-row{position:relative;height:21px;background:#1a1a20;border-radius:11px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 9px;font-size:10.5px;font-weight:700}",
-  ".b-fill{position:absolute;left:0;top:0;bottom:0;background:var(--sg);border-radius:11px;transition:width .45s ease,background .3s}",
-  ".b-row span{position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.85)}",
-  ".days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}",
-  ".d-tab{background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:8px 4px;text-align:center;cursor:pointer;transition:.2s;color:var(--m)}",
-  ".d-tab.act{background:var(--w);color:#000;border-color:var(--w)}",
-  ".d-tab b{display:block;font-size:13px}.d-tab span{font-size:10px;opacity:.8}",
-  ".card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:13px;margin-bottom:10px}",
-  ".c-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px}",
-  ".c-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}",
-  ".pen{background:#1c1c22;border:none;color:var(--w);width:24px;height:24px;border-radius:50%;font-size:11px;cursor:pointer}",
-  ".c-badge{font-size:11px;font-weight:700;border:1px solid var(--bd);padding:4px 9px;border-radius:12px;white-space:nowrap}",
-  ".sets{display:flex;gap:7px;flex-wrap:wrap}",
-  ".s-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:#17171c;color:var(--w);font-size:12.5px;font-weight:800;cursor:pointer;transition:.15s}",
-  ".s-btn.done{background:var(--w);color:#000;border-color:var(--w)}",
-  ".ed-box{display:none;margin-top:11px;padding-top:10px;border-top:1px solid var(--bd);grid-template-columns:repeat(3,1fr);gap:7px;text-align:center}",
-  ".ed-box.open{display:grid;animation:fadeUp .2s ease}",
-  ".ed-col span{display:block;font-size:10px;color:var(--m);margin-bottom:4px}",
-  ".pm{display:flex;align-items:center;justify-content:space-between;background:#17171c;border:1px solid var(--bd);border-radius:11px;padding:4px 6px}",
-  ".pm button{background:none;border:none;color:var(--w);font-size:15px;font-weight:800;width:22px;height:22px;cursor:pointer}",
-  ".pm b{font-size:12px}",
-  ".cal-card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:13px}",
-  ".cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}",
-  ".cal-h button{background:#17171c;border:1px solid var(--bd);color:var(--w);width:32px;height:32px;border-radius:10px;font-weight:800}",
-  ".c-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}",
-  ".dow{font-size:10px;color:var(--m);padding-bottom:3px}",
-  ".c-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:12px;font-weight:800;background:#141418;border:1px solid var(--bd);cursor:pointer;transition:.15s}",
-  ".c-day.emp{background:0 0;border:none}.c-day.plan{border-color:var(--sg);color:var(--sg)}",
-  ".c-day.done{background:var(--sg);border-color:var(--sg);color:#000}",
-  ".c-day.skip{background:var(--sr);border-color:var(--sr);color:#fff}",
-  ".c-day.tod{box-shadow:0 0 0 2px var(--w)}",
-  ".leg{display:flex;justify-content:space-around;font-size:11px;color:var(--m);margin-top:10px}",
-  ".hoodie{margin-top:14px;display:flex;justify-content:center;align-items:center}",
-  ".hoodie svg{width:100%;max-width:350px;height:215px;filter:drop-shadow(0 0 14px rgba(255,255,255,.32))}"
-].join("");
-document.head.appendChild(st2);
-
-const wingArt = H("[g fill='none' stroke='#fff' stroke-linecap='round' stroke-linejoin='round'][path stroke-width='2.4' d='M180 14 L186 58 L208 66 L186 74 L180 206 L174 74 L152 66 L174 58 Z'/][path stroke-width='1.5' d='M180 34 L196 66 L180 175 L164 66 Z'/][path stroke-width='2.2' d='M168 62 C130 22,68 8,10 18 C42 36,78 44,116 48 C74 52,40 60,16 74 C56 76,94 70,130 68 C88 80,54 94,32 112 C74 106,112 94,144 86 C108 106,80 126,64 148 C102 134,134 114,160 98'/][path stroke-width='2.2' d='M192 62 C230 22,292 8,350 18 C318 36,282 44,244 48 C286 52,320 60,344 74 C304 76,266 70,230 68 C272 80,306 94,328 112 C286 106,248 94,216 86 C252 106,280 126,296 148 C258 134,226 114,200 98'/][path stroke-width='1.4' d='M148 70 L122 36 M212 70 L238 36 M152 142 L128 184 M208 142 L232 184'/][/g]");
-document.getElementById("app").innerHTML = H([
-  "[div id='splash'][svg class='sp-art' viewBox='0 0 360 220']", wingArt, "[/svg][div class='sp-txt']BREATHE DIVINITY[/div][/div]",
-  "[div class='top'][div class='stars'][svg width='34' viewBox='0 0 36 28'][path d='M18 2 L21 11 L34 14 L21 17 L18 26 L15 17 L2 14 L15 11 Z'/][/svg][svg width='34' viewBox='0 0 36 28'][path d='M18 2 L22 10 L32 6 L25 14 L33 22 L22 18 L18 26 L14 18 L3 22 L11 14 L4 6 L14 10 Z'/][/svg][svg width='34' viewBox='0 0 36 28'][path d='M18 2 L21 11 L34 14 L21 17 L18 26 L15 17 L2 14 L15 11 Z'/][/svg][/div][div class='top-r'][div class='tmr-pill'][span]⏱[/span][span class='tmr-val' id='tdsp' onclick='cycleT()']01:00[/span][button class='t-ic' id='tbtn' onclick='togT()']▶[/button][button class='t-ic rst' onclick='rstT()']↺[/button][/div][button class='cal-btn' id='cbtn' onclick='togScr()'][svg viewBox='0 0 24 24'][rect x='3' y='4' width='18' height='18' rx='3'/][line x1='16' y1='2' x2='16' y2='6'/][line x1='8' y1='2' x2='8' y2='6'/][line x1='3' y1='10' x2='21' y2='10'/][/svg][/button][/div][/div]",
-  "[div id='s-main' class='scr act'][div class='w-grid'][div class='island'][div class='arcs'][div class='arc-b'][svg class='arc-svg' viewBox='0 0 70 42'][path class='a-bg' d='M 8 38 A 27 27 0 0 1 62 38'/][path class='a-fg' id='a1' stroke-dasharray='85' stroke-dashoffset='85' d='M 8 38 A 27 27 0 0 1 62 38'/][/svg][span class='a-ic']⚡[/span][div class='a-num' id='v1']0%[/div][div class='a-txt']Тренировка[/div][/div][div class='arc-b'][svg class='arc-svg' viewBox='0 0 70 42'][path class='a-bg' d='M 8 38 A 27 27 0 0 1 62 38'/][path class='a-fg' id='a2' stroke-dasharray='85' stroke-dashoffset='85' d='M 8 38 A 27 27 0 0 1 62 38'/][/svg][span class='a-ic']📅[/span][div class='a-num' id='v2']0%[/div][div class='a-txt']Неделя[/div][/div][/div][/div][div class='island'][div class='bars'][div class='b-row'][div class='b-fill' id='b0' style='width:0%'][/div][span]⚡ Тренировка[/span][span id='p0']0%[/span][/div][div class='b-row'][div class='b-fill' id='b3' style='width:92%'][/div][span]🔥 Форма[/span][span id='p3']92%[/span][/div][div class='b-row'][div class='b-fill' id='b1' style='width:0%'][/div][span]📅 Неделя[/span][span id='p1']0%[/span][/div][div class='b-row'][div class='b-fill' id='b2' style='width:100%'][/div][span]💚 Резерв сил[/span][span id='p2']100%[/span][/div][/div][/div][/div][div class='days'][div class='d-tab act' onclick='rDay(0,this)'][b]Пн • День 1[/b][span]Спина / Шея[/span][/div][div class='d-tab' onclick='rDay(1,this)'][b]Ср • День 2[/b][span]Грудь / Дельты[/span][/div][div class='d-tab' onclick='rDay(2,this)'][b]Пт • День 3[/b][span]Руки / Ноги[/span][/div][/div][div id='list'][/div][/div]",
-  "[div id='s-cal' class='scr'][div class='cal-card'][div class='cal-h'][button onclick='chM(-1)']‹[/button][strong id='ctit'][/strong][button onclick='chM(1)']›[/button][/div][div class='c-grid' id='cgrd'][/div][div class='leg'][span]🟢 Сделано[/span][span]🔴 Пропуск[/span][span]⭕ Пн/Ср/Пт[/span][/div][/div][div class='hoodie'][svg viewBox='0 0 360 220']", wingArt, "[/svg][/div][/div]"
-].join(""));
-setTimeout(() => document.getElementById("splash").classList.add("hide"), 1750);
-
-  const DEF = [
-  [{n:"Тяга верхнего блока широким хватом",s:4,r:12,w:35},{n:"Тяга верхнего блока узким хватом",s:3,r:12,w:30},{n:"Тяга гири одной рукой с упором в скамью",s:4,r:12,w:16},{n:"Разводка гирь/блинов сидя в наклоне",s:3,r:15,w:5},{n:"Шраги со штангой или гирями стоя",s:3,r:15,w:40},{n:"Изометрия шеи (сопротивление рукой)",s:2,r:25,w:0}],
-  [{n:"Жим штанги лёжа на горизонтальной скамье",s:4,r:10,w:60},{n:"Жим гирь лёжа на горизонтальной скамье",s:3,r:12,w:16},{n:"Разводка гирь или блинов лёжа на скамье",s:3,r:15,w:10},{n:"Армейский жим малого грифа/гирь сидя",s:3,r:12,w:25},{n:"Махи гирями или блинами в стороны стоя",s:4,r:15,w:5},{n:"Отжимания с выталкиванием лопаток",s:3,r:20,w:0}],
-  [{n:"Подъём малого грифа на бицепс стоя",s:3,r:10,w:20},{n:"Жим штанги узким хватом лёжа",s:4,r:10,w:45},{n:"Французский жим малого грифа/гири лёжа",s:3,r:12,w:15},{n:"Молотки с гирями + прогулка фермера",s:3,r:12,w:16},{n:"Болгарские выпады с гирями (на скамье)",s:4,r:12,w:16},{n:"Скручивания лёжа + вакуум в животе",s:3,r:15,w:0}]
-];
-
-let P = JSON.parse(localStorage.getItem("bd_p9") || "null") || DEF, cd = 0, inCal = false, st = JSON.parse(localStorage.getItem("bd_s9") || "{}"), cl = JSON.parse(localStorage.getItem("bd_c9") || "{}");
-
-function togScr(){ inCal = !inCal; document.getElementById("s-main").classList.toggle("act", !inCal); document.getElementById("s-cal").classList.toggle("act", inCal); document.getElementById("cbtn").classList.toggle("act", inCal); if(inCal) rCal(); }
-
-function updW(){ let tot=0, dn=0; P[cd].forEach((e,ei)=>{ tot+=e.s; for(let s=0;s<e.s;s++) if(st[cd+"_"+ei+"_"+s]) dn++; }); const pDay = tot ? Math.round(dn/tot*100) : 0; setArc("a1","v1",pDay); setBar("b0","p0",pDay); let allT=0, allD=0; [0,1,2].forEach(d=>P[d].forEach((e,ei)=>{ allT+=e.s; for(let s=0;s<e.s;s++) if(st[d+"_"+ei+"_"+s]) allD++; })); const pWk = allT ? Math.round(allD/allT*100) : 0; setArc("a2","v2",pWk); setBar("b1","p1",pWk); setBar("b2","p2",Math.max(20,100-Math.round(pDay*0.6))); }
-
-function setBar(bid,pid,pct){ const b=document.getElementById(bid); b.style.width=pct+"%"; b.style.background=pct>0&&pct<40?"var(--sr)":"var(--sg)"; document.getElementById(pid).textContent=pct+"%"; }
-
-function setArc(aid,vid,pct){ const a=document.getElementById(aid), v=document.getElementById(vid); a.style.strokeDashoffset=85-(85*pct/100); a.style.stroke=pct>0&&pct<40?"var(--sr)":"var(--sg)"; v.textContent=pct+"%"; }
-
-function rDay(i,b){ cd=i; if(b){ document.querySelectorAll(".d-tab").forEach(x=>x.classList.remove("act")); b.classList.add("act"); } const l=document.getElementById("list"); l.innerHTML=""; P[i].forEach((e,ei)=>{ const c=document.createElement("div"); c.className="card"; let bs=""; for(let s=0;s<e.s;s++){ const k=i+"_"+ei+"_"+s; bs += H("[button class='s-btn "+(st[k]?"done":"")+"' onclick=\"tog('"+k+"')\"]"+(st[k]?"✓ ":"")+(s+1)+"[/button]"); } c.innerHTML = H("[div class='c-top'][div class='c-title']"+e.n+"[button class='pen' onclick='togEd("+ei+")']✎[/button][/div][span class='c-badge']"+e.s+" × "+e.r+" • "+e.w+" кг[/span][/div][div class='sets']"+bs+"[/div][div class='ed-box' id='ed_"+ei+"'][div class='ed-col'][span]Подходы[/span][div class='pm'][button onclick=\"adj("+ei+",'s',-1)\"]−[/button][b]"+e.s+"[/b][button onclick=\"adj("+ei+",'s',1)\"]+[/button][/div][/div][div class='ed-col'][span]Повторы[/span][div class='pm'][button onclick=\"adj("+ei+",'r',-1)\"]−[/button][b]"+e.r+"[/b][button onclick=\"adj("+ei+",'r',1)\"]+[/button][/div][/div][div class='ed-col'][span]Вес (кг)[/span][div class='pm'][button onclick=\"adj("+ei+",'w',-2.5)\"]−[/button][b]"+e.w+"[/b][button onclick=\"adj("+ei+",'w',2.5)\"]+[/button][/div][/div][/div]"); l.appendChild(c); }); updW(); }
-
-function togEd(ei){ document.getElementById("ed_"+ei).classList.toggle("open"); }
-
-function adj(ei,f,d){ const e=P[cd][ei]; if(f==="s") e.s=Math.max(1,Math.min(8,e.s+d)); if(f==="r") e.r=Math.max(1,Math.min(50,e.r+d)); if(f==="w") e.w=Math.max(0,Math.round((e.w+d)*10)/10); localStorage.setItem("bd_p9",JSON.stringify(P)); rDay(cd); document.getElementById("ed_"+ei).classList.add("open"); }
-
-function tog(k){ st[k]=!st[k]; localStorage.setItem("bd_s9",JSON.stringify(st)); if(st[k]&&navigator.vibrate) navigator.vibrate(35); rDay(cd); }
-
-const TS = new Array(60, 90, 120, 180, 25);
-let tiIdx=0, bs=60, ls=60, ti=null;
-function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
-function cycleT(){ rstT(); tiIdx=(tiIdx+1)%TS.length; bs=ls=TS[tiIdx]; document.getElementById("tdsp").textContent=fmt(bs); }
-function togT(){ const b=document.getElementById("tbtn"), d=document.getElementById("tdsp"); if(ti){ clearInterval(ti); ti=null; b.textContent="▶"; return; } d.classList.remove("done"); d.classList.add("run"); b.textContent="❚❚"; ti=setInterval(()=>{ ls--; d.textContent=fmt(Math.max(0,ls)); if(ls<=0){ clearInterval(ti); ti=null; b.textContent="▶"; d.classList.remove("run"); d.classList.add("done"); if(navigator.vibrate) navigator.vibrate([300,150,300]); } },1000); }
-function rstT(){ clearInterval(ti); ti=null; ls=bs; document.getElementById("tbtn").textContent="▶"; const d=document.getElementById("tdsp"); d.classList.remove("run","done"); d.textContent=fmt(bs); }
-
-let vd=new Date(); const M=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"], D=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
-function chM(d){ vd.setMonth(vd.getMonth()+d); rCal(); }
-function rCal(){ const y=vd.getFullYear(), m=vd.getMonth(); document.getElementById("ctit").textContent=M[m]+" "+y; const g=document.getElementById("cgrd"); g.innerHTML=D.map(d=>H("[div class='dow']"+d+"[/div]")).join(""); const fd=(new Date(y,m,1).getDay()+6)%7, dm=new Date(y,m+1,0).getDate(), td=new Date(); for(let i=0;i<fd;i++) g.innerHTML+=H("[div class='c-day emp'][/div]"); for(let d=1;d<=dm;d++){ const dw=new Date(y,m,d).getDay(), k=y+"-"+m+"-"+d; let s=cl[k]||((dw===1||dw===3||dw===5)?"plan":""); const it=(d===td.getDate()&&m===td.getMonth()&&y===td.getFullYear())?"tod":""; const c=document.createElement("div"); c.className="c-day "+s+" "+it; c.textContent=d; c.onclick=()=>{ const o=["","done","skip"]; const nx=o[(o.indexOf(s)+1)%o.length]; if(nx) cl[k]=nx; else delete cl[k]; localStorage.setItem("bd_c9",JSON.stringify(cl)); rCal(); }; g.appendChild(c); } }
-
-rDay(0); rCal();
+const icSvg = "<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#000'/><path d='M50 12 C38 4,18 2,6 10 C18 18,30 22,42 25 C28 27,16 32,8 40 C22 40,34 37,44 35 C34 42,26 50,20 58 C34 52,44 44,50 38 C56 44,66 52,80 58 C74 50,66 42,56 35 C66 37,78 40,92 40 C84 32,72 27,58 25 C70 22,82 18,94 10 C82 2,62 4,50 12 Z' fill='none' stroke='#fff' stroke-width='3'/><path d='M50 18 L50 88 M36 36 L64 36' stroke='#fff' stroke-width='5' stroke-linecap='round'/></svg>";
+["icon","apple-touch-icon"].forEach(r=>{const l=document.createElement("link");l.rel=r;l.href="data:image/svg+xml,"+encodeURIComponent(icSvg);document.head.appendChild(l);});
+setTimeout(()=>document.getElementById("splash").classList.add("hide"),1600);
+const DEF=[[{n:"Тяга верхнего блока широким хватом",s:4,r:12,w:35},{n:"Тяга верхнего блока узким хватом",s:3,r:12,w:30},{n:"Тяга гири одной рукой с упором в скамью",s:4,r:12,w:16},{n:"Разводка гирь/блинов сидя в наклоне",s:3,r:15,w:5},{n:"Шраги со штангой или гирями стоя",s:3,r:15,w:40},{n:"Изометрия шеи (сопротивление рукой)",s:2,r:25,w:0}],[{n:"Жим штанги лёжа на горизонтальной скамье",s:4,r:10,w:60},{n:"Жим гирь лёжа на горизонтальной скамье",s:3,r:12,w:16},{n:"Разводка гирь или блинов лёжа на скамье",s:3,r:15,w:10},{n:"Армейский жим малого грифа/гирь сидя",s:3,r:12,w:25},{n:"Махи гирями или блинами в стороны стоя",s:4,r:15,w:5},{n:"Отжимания с выталкиванием лопаток",s:3,r:20,w:0}],[{n:"Подъём малого грифа на бицепс стоя",s:3,r:10,w:20},{n:"Жим штанги узким хватом лёжа",s:4,r:10,w:45},{n:"Французский жим малого грифа/гири лёжа",s:3,r:12,w:15},{n:"Молотки с гирями + прогулка фермера",s:3,r:12,w:16},{n:"Болгарские выпады с гирями (на скамье)",s:4,r:12,w:16},{n:"Скручивания лёжа + вакуум в животе",s:3,r:15,w:0}]];
+let P=JSON.parse(localStorage.getItem("bd_p10")||"null")||DEF,cd=0,inCal=false,st=JSON.parse(localStorage.getItem("bd_s10")||"{}"),cl=JSON.parse(localStorage.getItem("bd_c10")||"{}");
+function togScr(){inCal=!inCal;document.getElementById("s-main").classList.toggle("act",!inCal);document.getElementById("s-cal").classList.toggle("act",inCal);document.getElementById("cbtn").classList.toggle("act",inCal);if(inCal)rCal();}
+function updW(){let tot=0,dn=0;P[cd].forEach((e,ei)=>{tot+=e.s;for(let s=0;s<e.s;s++)if(st[cd+"_"+ei+"_"+s])dn++;});const pDay=tot?Math.round(dn/tot*100):0;setArc("a1","v1",pDay);setBar("b0","p0",pDay);let allT=0,allD=0;[0,1,2].forEach(d=>P[d].forEach((e,ei)=>{allT+=e.s;for(let s=0;s<e.s;s++)if(st[d+"_"+ei+"_"+s])allD++;}));const pWk=allT?Math.round(allD/allT*100):0;setArc("a2","v2",pWk);setBar("b1","p1",pWk);setBar("b2","p2",Math.max(20,100-Math.round(pDay*0.6)));}
+function setBar(bid,pid,pct){const b=document.getElementById(bid);b.style.width=pct+"%";b.style.background=pct>0&&pct<40?"var(--sr)":"var(--sg)";document.getElementById(pid).textContent=pct+"%";}
+function setArc(aid,vid,pct){const a=document.getElementById(aid),v=document.getElementById(vid);a.style.strokeDashoffset=85-(85*pct/100);a.style.stroke=pct>0&&pct<40?"var(--sr)":"var(--sg)";v.textContent=pct+"%";}
+function rDay(i,b){cd=i;if(b){document.querySelectorAll(".d-tab").forEach(x=>x.classList.remove("act"));b.classList.add("act");}const l=document.getElementById("list");l.innerHTML="";P[i].forEach((e,ei)=>{const c=document.createElement("div");c.className="card";const top=document.createElement("div");top.className="c-top";const ttl=document.createElement("div");ttl.className="c-title";ttl.textContent=e.n;const pen=document.createElement("button");pen.className="pen";pen.textContent="✎";pen.onclick=()=>document.getElementById("ed_"+ei).classList.toggle("open");ttl.appendChild(pen);const bdg=document.createElement("span");bdg.className="c-badge";bdg.textContent=e.s+" × "+e.r+" • "+e.w+" кг";top.append(ttl,bdg);const sets=document.createElement("div");sets.className="sets";for(let s=0;s<e.s;s++){const k=i+"_"+ei+"_"+s;const sb=document.createElement("button");sb.className="s-btn"+(st[k]?" done":"");sb.textContent=(st[k]?"✓ ":"")+(s+1);sb.onclick=()=>{st[k]=!st[k];localStorage.setItem("bd_s10",JSON.stringify(st));if(st[k]&&navigator.vibrate)navigator.vibrate(35);rDay(cd);};sets.appendChild(sb);}const ed=document.createElement("div");ed.className="ed-box";ed.id="ed_"+ei;[["Подходы","s",-1,1,e.s],["Повторы","r",-1,1,e.r],["Вес (кг)","w",-2.5,2.5,e.w]].forEach(cfg=>{const col=document.createElement("div");col.className="ed-col";const sp=document.createElement("span");sp.textContent=cfg[0];const pm=document.createElement("div");pm.className="pm";const bm=document.createElement("button");bm.textContent="−";bm.onclick=()=>adj(ei,cfg[1],cfg[2]);const bv=document.createElement("b");bv.textContent=cfg[4];const bp=document.createElement("button");bp.textContent="+";bp.onclick=()=>adj(ei,cfg[1],cfg[3]);pm.append(bm,bv,bp);col.append(sp,pm);ed.appendChild(col);});c.append(top,sets,ed);l.appendChild(c);});updW();}
+function adj(ei,f,d){const e=P[cd][ei];if(f==="s")e.s=Math.max(1,Math.min(8,e.s+d));if(f==="r")e.r=Math.max(1,Math.min(50,e.r+d));if(f==="w")e.w=Math.max(0,Math.round((e.w+d)*10)/10);localStorage.setItem("bd_p10",JSON.stringify(P));rDay(cd);document.getElementById("ed_"+ei).classList.add("open");}
+const TS=[60,90,120,180,25];let tiIdx=0,bs=60,ls=60,ti=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function cycleT(){rstT();tiIdx=(tiIdx+1)%TS.length;bs=ls=TS[tiIdx];document.getElementById("tdsp").textContent=fmt(bs);}
+function togT(){const b=document.getElementById("tbtn"),d=document.getElementById("tdsp");if(ti){clearInterval(ti);ti=null;b.textContent="▶";return;}d.classList.remove("done");d.classList.add("run");b.textContent="❚❚";ti=setInterval(()=>{ls--;d.textContent=fmt(Math.max(0,ls));if(ls<=0){clearInterval(ti);ti=null;b.textContent="▶";d.classList.remove("run");d.classList.add("done");if(navigator.vibrate)navigator.vibrate([300,150,300]);}},1000);}
+function rstT(){clearInterval(ti);ti=null;ls=bs;document.getElementById("tbtn").textContent="▶";const d=document.getElementById("tdsp");d.classList.remove("run","done");d.textContent=fmt(bs);}
+let vd=new Date();const M=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],D=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+function chM(d){vd.setMonth(vd.getMonth()+d);rCal();}
+function rCal(){const y=vd.getFullYear(),m=vd.getMonth();document.getElementById("ctit").textContent=M[m]+" "+y;const g=document.getElementById("cgrd");g.innerHTML="";D.forEach(d=>{const x=document.createElement("div");x.className="dow";x.textContent=d;g.appendChild(x);});const fd=(new Date(y,m,1).getDay()+6)%7,dm=new Date(y,m+1,0).getDate(),td=new Date();for(let i=0;i<fd;i++){const x=document.createElement("div");x.className="c-day emp";g.appendChild(x);}for(let d=1;d<=dm;d++){const dw=new Date(y,m,d).getDay(),k=y+"-"+m+"-"+d;let s=cl[k]||((dw===1||dw===3||dw===5)?"plan":"");const it=(d===td.getDate()&&m===td.getMonth()&&y===td.getFullYear())?"tod":"";const c=document.createElement("div");c.className="c-day "+s+" "+it;c.textContent=d;c.onclick=()=>{const o=["","done","skip"];const nx=o[(o.indexOf(s)+1)%o.length];if(nx)cl[k]=nx;else delete cl[k];localStorage.setItem("bd_c10",JSON.stringify(cl));rCal();};g.appendChild(c);}}
+rDay(0);rCal();
 </script>
 </body>
 </html>
